@@ -3,12 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 type Personality = "professional" | "fun";
 
-const projects = [
-  { name: "Schedule Builder", url: "https://github.com/ArsalanAnwer0/schedule-builder" },
-  { name: "Agora", url: "https://github.com/Agora-Connect/Agora" },
-  { name: "BankingApp", url: "https://github.com/ArsalanAnwer0/Springboot-BankingApp" },
-];
-
 const animeList = [
   { name: "Death Note", url: "https://myanimelist.net/anime/1535/Death_Note" },
   { name: "AOT", url: "https://myanimelist.net/anime/16498/Shingeki_no_Kyojin" },
@@ -25,6 +19,7 @@ const animeList = [
 const gamesList = [
   { name: "FIFA", url: "https://www.ea.com/games/ea-sports-fc" },
   { name: "Battlefield", url: "https://www.ea.com/games/battlefield" },
+  { name: "Call of Duty", url: "https://www.callofduty.com/" },
   { name: "Marvel Rivals", url: "https://www.marvelrivals.com/" },
 ];
 
@@ -54,6 +49,7 @@ const getTimeBasedGreeting = () => {
 const HomePage = () => {
   const [greeting, setGreeting] = useState("");
   const [personality, setPersonality] = useState<Personality>("professional");
+  const [hasSeenFunSide, setHasSeenFunSide] = useState(false);
 
   useEffect(() => {
     const greetingTimer = window.setTimeout(() => {
@@ -69,6 +65,7 @@ const HomePage = () => {
         setPersonality("professional");
       } else if (e.clientX > rightTrigger) {
         setPersonality("fun");
+        setHasSeenFunSide(true);
       }
     };
 
@@ -77,6 +74,7 @@ const HomePage = () => {
         setPersonality("professional");
       } else if (e.key === "ArrowRight") {
         setPersonality("fun");
+        setHasSeenFunSide(true);
       }
     };
 
@@ -110,6 +108,27 @@ const HomePage = () => {
           }}
         />
       )}
+      {/* Text hint pointing to the fun side (desktop only, hidden once visited) */}
+      <AnimatePresence>
+        {personality === "professional" && !hasSeenFunSide && (
+          <motion.div
+            key="side-hint"
+            aria-hidden="true"
+            className="side-hint fixed top-1/2 right-5 -translate-y-1/2 z-20 pointer-events-none flex-col items-center gap-3 text-sm tracking-wide"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.6, transition: { delay: 1.5, duration: 0.8 } }}
+            exit={{ opacity: 0, transition: { duration: 0.3 } }}
+          >
+            <span style={{ writingMode: "vertical-rl" }}>there&apos;s another side of me</span>
+            <motion.span
+              animate={{ x: [0, 6, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              →
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
       {personality === "fun" && (
         <div
           className="fixed top-0 left-0 h-full w-32 pointer-events-none"
@@ -146,18 +165,17 @@ const HomePage = () => {
                     >
                       St. Cloud State University↗
                     </a>
-                    . I build backend services with Python, FastAPI, Go, and Gin, and I&apos;m
-                    interested in the infrastructure and operational work required to run them
-                    reliably.
+                    , and I love building software end to end. I usually work with React on the
+                    frontend and Python or Java on the backend, and I enjoy designing the databases
+                    that tie it all together.
                   </p>
                   <p>
-                    My work focuses on containerized applications, CI/CD pipelines, Infrastructure
-                    as Code, cloud networking, and configuration management. I also focus on what
-                    happens after deployment: monitoring system health, improving observability,
-                    planning for failures, and documenting recovery through clear runbooks.
+                    I&apos;m just as interested in what happens after the code is written. I spend a
+                    lot of my time on how software gets deployed, how it stays healthy in
+                    production, and how quickly it recovers when something breaks.
                   </p>
                   <p>
-                    At SCSU, I worked as a research intern with{" "}
+                    During my undergrad at SCSU, I worked as a research intern with{" "}
                     <a
                       href="https://github.com/3C-SCSU/Avatar"
                       target="_blank"
@@ -166,28 +184,8 @@ const HomePage = () => {
                     >
                       Avatar BCI↗
                     </a>
-                    , an open source brain computer interface project. I contributed to an existing
-                    research codebase and worked at the intersection of software engineering,
-                    computer vision, and machine learning. My research explored using OpenCV to
+                    , an open source brain computer interface project, where I used OpenCV to
                     recognize the items a person needs to complete a task.
-                  </p>
-                  <p>
-                    My projects include{" "}
-                    {projects.map((project, index) => (
-                      <span key={project.name}>
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:opacity-50 transition-opacity"
-                        >
-                          {project.name}↗
-                        </a>
-                        {index < projects.length - 1 ? ", " : "."}
-                      </span>
-                    ))}{" "}
-                    Through them, I have worked on backend development, application design,
-                    collaboration, and turning technical ideas into usable software.
                   </p>
                   <p>
                     You can find more of my work on{" "}
@@ -199,7 +197,7 @@ const HomePage = () => {
                     >
                       GitHub↗
                     </a>
-                    , connect with me on{" "}
+                    , or connect with me on{" "}
                     <a
                       href="https://www.linkedin.com/in/arsalan-anwer-cloud/"
                       target="_blank"
@@ -207,15 +205,6 @@ const HomePage = () => {
                       className="hover:opacity-50 transition-opacity"
                     >
                       LinkedIn↗
-                    </a>
-                    , or read my writing on{" "}
-                    <a
-                      href="https://medium.com/@arsalan.anwer9050"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:opacity-50 transition-opacity"
-                    >
-                      Medium↗
                     </a>
                     .
                   </p>
@@ -233,11 +222,11 @@ const HomePage = () => {
                 <div className="max-w-3xl space-y-7 text-xl md:text-2xl lg:text-3xl leading-relaxed font-light">
                   <p>
                     When I&apos;m away from my computer, I like to cook and read. Cooking helps me
-                    slow down, and I enjoy making something good from simple ingredients.
+                    slow down, and I enjoy trying new recipes.
                   </p>
                   <p>
-                    Reading is how I relax when I want some quiet. I also love anime, especially
-                    stories with smart characters and hard choices. My favorites are{" "}
+                    Reading is how I relax when I want some quiet. I also love anime. My favorites
+                    are{" "}
                     {animeList.map((anime, index) => (
                       <span key={anime.name}>
                         <a
@@ -278,9 +267,10 @@ const HomePage = () => {
         <motion.button
           type="button"
           aria-label={`Switch to the ${personality === "professional" ? "fun" : "professional"} side`}
-          onClick={() =>
-            setPersonality((current) => (current === "professional" ? "fun" : "professional"))
-          }
+          onClick={() => {
+            setPersonality((current) => (current === "professional" ? "fun" : "professional"));
+            setHasSeenFunSide(true);
+          }}
           className="personality-toggle fixed bottom-8 right-8 z-50 rounded-full p-4 shadow-lg"
           style={{
             backgroundColor: personality === "professional" ? "#FF5722" : "white",

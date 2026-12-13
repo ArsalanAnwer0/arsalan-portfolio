@@ -29,8 +29,16 @@ button:focus-visible {
   display: block;
 }
 
+.side-hint {
+  display: none;
+}
+
 @media (min-width: 1024px) and (pointer: fine) {
   .personality-toggle {
     display: none;
+  }
+
+  .side-hint {
+    display: flex;
   }
 }
