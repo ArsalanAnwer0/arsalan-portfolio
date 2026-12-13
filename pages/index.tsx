@@ -199,7 +199,7 @@ const HomePage = () => {
                     </a>
                     , or connect with me on{" "}
                     <a
-                      href="https://www.linkedin.com/in/arsalan-anwer-cloud/"
+                      href="https://www.linkedin.com/in/arsalan-swe/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:opacity-50 transition-opacity"
